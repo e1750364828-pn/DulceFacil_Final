@@ -1,0 +1,53 @@
+package com.uisrael.DulceFacil.presentacion.mapeadores;
+
+import com.uisrael.DulceFacil.dominio.entidades.Sucursal;
+import com.uisrael.DulceFacil.presentacion.dto.request.SucursalRequestDTO;
+import com.uisrael.DulceFacil.presentacion.dto.response.SucursalResponseDTO;
+import javax.annotation.processing.Generated;
+import org.springframework.stereotype.Component;
+
+@Generated(
+    value = "org.mapstruct.ap.MappingProcessor",
+    date = "2026-02-09T20:31:47-0500",
+    comments = "version: 1.6.3, compiler: Eclipse JDT (IDE) 3.42.0.z20250331-1358, environment: Java 21.0.6 (Eclipse Adoptium)"
+)
+@Component
+public class ISucursalDtoMapperImpl implements ISucursalDtoMapper {
+
+    @Override
+    public Sucursal toDomain(SucursalRequestDTO dto) {
+        if ( dto == null ) {
+            return null;
+        }
+
+        int idSucursal = 0;
+        String nombreSucursal = null;
+        String ubicacionSucursal = null;
+        int telefono = 0;
+
+        idSucursal = dto.getIdSucursal();
+        nombreSucursal = dto.getNombreSucursal();
+        ubicacionSucursal = dto.getUbicacionSucursal();
+        telefono = dto.getTelefono();
+
+        Sucursal sucursal = new Sucursal( idSucursal, nombreSucursal, ubicacionSucursal, telefono );
+
+        return sucursal;
+    }
+
+    @Override
+    public SucursalResponseDTO toResponseDto(Sucursal sucursal) {
+        if ( sucursal == null ) {
+            return null;
+        }
+
+        SucursalResponseDTO sucursalResponseDTO = new SucursalResponseDTO();
+
+        sucursalResponseDTO.setIdSucursal( sucursal.getIdSucursal() );
+        sucursalResponseDTO.setNombreSucursal( sucursal.getNombreSucursal() );
+        sucursalResponseDTO.setUbicacionSucursal( sucursal.getUbicacionSucursal() );
+        sucursalResponseDTO.setTelefono( sucursal.getTelefono() );
+
+        return sucursalResponseDTO;
+    }
+}

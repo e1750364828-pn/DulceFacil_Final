@@ -1,0 +1,57 @@
+package com.uisrael.DulceFacil.presentacion.mapeadores;
+
+import com.uisrael.DulceFacil.dominio.entidades.Entrega;
+import com.uisrael.DulceFacil.presentacion.dto.request.EntregaRequestDTO;
+import com.uisrael.DulceFacil.presentacion.dto.response.EntregaResponseDTO;
+import java.time.OffsetDateTime;
+import javax.annotation.processing.Generated;
+import org.springframework.stereotype.Component;
+
+@Generated(
+    value = "org.mapstruct.ap.MappingProcessor",
+    date = "2026-02-09T20:31:47-0500",
+    comments = "version: 1.6.3, compiler: Eclipse JDT (IDE) 3.42.0.z20250331-1358, environment: Java 21.0.6 (Eclipse Adoptium)"
+)
+@Component
+public class IEntregaDtoMapperImpl implements IEntregaDtoMapper {
+
+    @Override
+    public Entrega toDomain(EntregaRequestDTO dto) {
+        if ( dto == null ) {
+            return null;
+        }
+
+        int idEntrega = 0;
+        OffsetDateTime fechaEntrega = null;
+        Boolean estado = null;
+        int idPedido = 0;
+        int idRutaEntrega = 0;
+
+        idEntrega = dto.getIdEntrega();
+        fechaEntrega = dto.getFechaEntrega();
+        estado = dto.getEstado();
+        idPedido = dto.getIdPedido();
+        idRutaEntrega = dto.getIdRutaEntrega();
+
+        Entrega entrega = new Entrega( idEntrega, fechaEntrega, estado, idPedido, idRutaEntrega );
+
+        return entrega;
+    }
+
+    @Override
+    public EntregaResponseDTO toResponseDto(Entrega entrega) {
+        if ( entrega == null ) {
+            return null;
+        }
+
+        EntregaResponseDTO entregaResponseDTO = new EntregaResponseDTO();
+
+        entregaResponseDTO.setIdEntrega( entrega.getIdEntrega() );
+        entregaResponseDTO.setFechaEntrega( entrega.getFechaEntrega() );
+        entregaResponseDTO.setEstado( entrega.getEstado() );
+        entregaResponseDTO.setIdPedido( entrega.getIdPedido() );
+        entregaResponseDTO.setIdRutaEntrega( entrega.getIdRutaEntrega() );
+
+        return entregaResponseDTO;
+    }
+}

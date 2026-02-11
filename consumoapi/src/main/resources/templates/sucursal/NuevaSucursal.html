@@ -1,0 +1,39 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+		xmlns:layout="http://ultraq.net.nz/thymeleaf/layout"
+		layout:decorate="/plantilla/plantillaui">
+
+<head>
+
+  <title>crearSucursal</title>
+ 
+</head>
+
+<body>
+  <div layout:fragment="contenidopaginas">
+  <h1>CREAR NUEVA SUCURSAL</h1>
+<form>
+  <div class="form-group">
+    <label for="txtnombresucursal">Nombre Sucursal</label>
+    <input type="text" class="form-control"
+      id="txtnombresucursal" >
+  </div>
+  
+    <div class="form-group">
+    <label for="txtubicacionsucursal">Ubicacion</label>
+    <input type="text" class="form-control"
+      id="txtubicacionsucursal" >
+  </div>
+
+    <div class="form-group">
+    <label for="txttelefonosucursal">Telefono</label>
+    <input type="number" class="form-control"
+      id="txttelefonosucursal" >
+  </div>
+  
+  <button type="submit" class="btn btn-primary">Guardar</button>
+</form>
+  
+  </div>
+</body>
+</html>

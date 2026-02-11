@@ -1,0 +1,56 @@
+package com.uisrael.DulceFacil.infraestructura.persistencia.mapeadores;
+
+import com.uisrael.DulceFacil.dominio.entidades.Producto;
+import com.uisrael.DulceFacil.infraestructura.persistencia.jpa.ProductoJpa;
+import java.math.BigDecimal;
+import javax.annotation.processing.Generated;
+import org.springframework.stereotype.Component;
+
+@Generated(
+    value = "org.mapstruct.ap.MappingProcessor",
+    date = "2026-02-09T20:31:47-0500",
+    comments = "version: 1.6.3, compiler: Eclipse JDT (IDE) 3.42.0.z20250331-1358, environment: Java 21.0.6 (Eclipse Adoptium)"
+)
+@Component
+public class IProductoJpaMapperImpl implements IProductoJpaMapper {
+
+    @Override
+    public Producto toDomain(ProductoJpa entity) {
+        if ( entity == null ) {
+            return null;
+        }
+
+        int idProducto = 0;
+        String nombreProducto = null;
+        String categoriaProducto = null;
+        BigDecimal precioProducto = null;
+        int stock = 0;
+
+        idProducto = entity.getIdProducto();
+        nombreProducto = entity.getNombreProducto();
+        categoriaProducto = entity.getCategoriaProducto();
+        precioProducto = entity.getPrecioProducto();
+        stock = entity.getStock();
+
+        Producto producto = new Producto( idProducto, nombreProducto, categoriaProducto, precioProducto, stock );
+
+        return producto;
+    }
+
+    @Override
+    public ProductoJpa toEntity(Producto producto) {
+        if ( producto == null ) {
+            return null;
+        }
+
+        ProductoJpa productoJpa = new ProductoJpa();
+
+        productoJpa.setCategoriaProducto( producto.getCategoriaProducto() );
+        productoJpa.setIdProducto( producto.getIdProducto() );
+        productoJpa.setNombreProducto( producto.getNombreProducto() );
+        productoJpa.setPrecioProducto( producto.getPrecioProducto() );
+        productoJpa.setStock( producto.getStock() );
+
+        return productoJpa;
+    }
+}

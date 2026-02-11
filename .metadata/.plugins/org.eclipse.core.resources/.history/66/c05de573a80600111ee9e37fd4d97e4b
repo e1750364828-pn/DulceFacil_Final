@@ -1,0 +1,98 @@
+package com.uisrael.DulceFacil.infraestructura.persistencia.mapeadores;
+
+import com.uisrael.DulceFacil.dominio.entidades.Entrega;
+import com.uisrael.DulceFacil.infraestructura.persistencia.jpa.EntregaJpa;
+import com.uisrael.DulceFacil.infraestructura.persistencia.jpa.PedidoJpa;
+import com.uisrael.DulceFacil.infraestructura.persistencia.jpa.RutaEntregaJpa;
+import java.time.OffsetDateTime;
+import javax.annotation.processing.Generated;
+import org.springframework.stereotype.Component;
+
+@Generated(
+    value = "org.mapstruct.ap.MappingProcessor",
+    date = "2026-02-09T20:31:48-0500",
+    comments = "version: 1.6.3, compiler: Eclipse JDT (IDE) 3.42.0.z20250331-1358, environment: Java 21.0.6 (Eclipse Adoptium)"
+)
+@Component
+public class IEntregaJpaMapperImpl implements IEntregaJpaMapper {
+
+    @Override
+    public Entrega toDomain(EntregaJpa entity) {
+        if ( entity == null ) {
+            return null;
+        }
+
+        int idPedido = 0;
+        int idRutaEntrega = 0;
+        int idEntrega = 0;
+        OffsetDateTime fechaEntrega = null;
+        Boolean estado = null;
+
+        idPedido = entityFkPedidoIdPedido( entity );
+        idRutaEntrega = entityFkRutaEntregaIdRutaEntrega( entity );
+        idEntrega = entity.getIdEntrega();
+        fechaEntrega = entity.getFechaEntrega();
+        estado = entity.getEstado();
+
+        Entrega entrega = new Entrega( idEntrega, fechaEntrega, estado, idPedido, idRutaEntrega );
+
+        return entrega;
+    }
+
+    @Override
+    public EntregaJpa toEntity(Entrega entrega) {
+        if ( entrega == null ) {
+            return null;
+        }
+
+        EntregaJpa entregaJpa = new EntregaJpa();
+
+        entregaJpa.setFkPedido( entregaToPedidoJpa( entrega ) );
+        entregaJpa.setFkRutaEntrega( entregaToRutaEntregaJpa( entrega ) );
+        entregaJpa.setEstado( entrega.getEstado() );
+        entregaJpa.setFechaEntrega( entrega.getFechaEntrega() );
+        entregaJpa.setIdEntrega( entrega.getIdEntrega() );
+
+        return entregaJpa;
+    }
+
+    private int entityFkPedidoIdPedido(EntregaJpa entregaJpa) {
+        PedidoJpa fkPedido = entregaJpa.getFkPedido();
+        if ( fkPedido == null ) {
+            return 0;
+        }
+        return fkPedido.getIdPedido();
+    }
+
+    private int entityFkRutaEntregaIdRutaEntrega(EntregaJpa entregaJpa) {
+        RutaEntregaJpa fkRutaEntrega = entregaJpa.getFkRutaEntrega();
+        if ( fkRutaEntrega == null ) {
+            return 0;
+        }
+        return fkRutaEntrega.getIdRutaEntrega();
+    }
+
+    protected PedidoJpa entregaToPedidoJpa(Entrega entrega) {
+        if ( entrega == null ) {
+            return null;
+        }
+
+        PedidoJpa pedidoJpa = new PedidoJpa();
+
+        pedidoJpa.setIdPedido( entrega.getIdPedido() );
+
+        return pedidoJpa;
+    }
+
+    protected RutaEntregaJpa entregaToRutaEntregaJpa(Entrega entrega) {
+        if ( entrega == null ) {
+            return null;
+        }
+
+        RutaEntregaJpa rutaEntregaJpa = new RutaEntregaJpa();
+
+        rutaEntregaJpa.setIdRutaEntrega( entrega.getIdRutaEntrega() );
+
+        return rutaEntregaJpa;
+    }
+}

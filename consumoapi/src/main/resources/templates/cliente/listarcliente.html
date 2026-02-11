@@ -1,0 +1,45 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+		xmlns:layout="http://ultraq.net.nz/thymeleaf/layout"
+		layout:decorate="/plantilla/plantillaui">
+
+<head>
+
+  <title>listarCliente</title>
+ 
+</head>
+
+<body>
+  <div layout:fragment="contenidopaginas">
+  <h1>CLIENTE</h1>
+  <table class="table">
+  <thead>
+    <tr>
+    <th scope="col">idCliente</th>
+      <th scope="col">nombre</th>
+      <th scope="col">apellido</th>
+      <th scope="col">tipoCliente</th>
+       <th scope="col">direccionCliente</th>
+       <th scope="col">telefono</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr th:each="cliente :${listacliente}">
+     <td th:text ="${cliente.idCliente}"></td>
+      <td th:text ="${cliente.nombre}"></td>
+       <td th:text ="${cliente.apellido}"></td>
+        <td th:text ="${cliente.tipoCliente}"></td>
+         <td th:text ="${cliente.direccionCliente}"></td>
+          <td th:text ="${cliente.telefono}"></td>
+           <td><a href= "" class="btn btn-sm btn-primary" title= "Editar"><i class="fa-solid fa-pen-to-square"></i></a>
+               <a href= "" class="btn btn-sm btn-danger" title= "Eliminar" onclick="return confirm('desea eliminar el registro?')"><i class="fa-solid fa-trash"></i></a>
+           
+           </td>
+    </tr>
+  </tbody>
+</table>
+  
+  </div>
+</body>
+
+</html>

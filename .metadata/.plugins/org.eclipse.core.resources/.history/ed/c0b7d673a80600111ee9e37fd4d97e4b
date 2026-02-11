@@ -1,0 +1,60 @@
+package com.uisrael.DulceFacil.presentacion.mapeadores;
+
+import com.uisrael.DulceFacil.dominio.entidades.Pedido;
+import com.uisrael.DulceFacil.presentacion.dto.request.PedidoRequestDTO;
+import com.uisrael.DulceFacil.presentacion.dto.response.PedidoResponseDTO;
+import java.time.OffsetDateTime;
+import javax.annotation.processing.Generated;
+import org.springframework.stereotype.Component;
+
+@Generated(
+    value = "org.mapstruct.ap.MappingProcessor",
+    date = "2026-02-09T20:31:47-0500",
+    comments = "version: 1.6.3, compiler: Eclipse JDT (IDE) 3.42.0.z20250331-1358, environment: Java 21.0.6 (Eclipse Adoptium)"
+)
+@Component
+public class IPedidoDtoMapperImpl implements IPedidoDtoMapper {
+
+    @Override
+    public Pedido toDomain(PedidoRequestDTO dto) {
+        if ( dto == null ) {
+            return null;
+        }
+
+        int idPedido = 0;
+        OffsetDateTime fechaPedido = null;
+        int cantidadPedido = 0;
+        int idCliente = 0;
+        int idUsuario = 0;
+        int idSucursal = 0;
+
+        idPedido = dto.getIdPedido();
+        fechaPedido = dto.getFechaPedido();
+        cantidadPedido = dto.getCantidadPedido();
+        idCliente = dto.getIdCliente();
+        idUsuario = dto.getIdUsuario();
+        idSucursal = dto.getIdSucursal();
+
+        Pedido pedido = new Pedido( idPedido, fechaPedido, cantidadPedido, idCliente, idUsuario, idSucursal );
+
+        return pedido;
+    }
+
+    @Override
+    public PedidoResponseDTO toResponseDto(Pedido pedido) {
+        if ( pedido == null ) {
+            return null;
+        }
+
+        PedidoResponseDTO pedidoResponseDTO = new PedidoResponseDTO();
+
+        pedidoResponseDTO.setIdPedido( pedido.getIdPedido() );
+        pedidoResponseDTO.setFechaPedido( pedido.getFechaPedido() );
+        pedidoResponseDTO.setCantidadPedido( pedido.getCantidadPedido() );
+        pedidoResponseDTO.setIdCliente( pedido.getIdCliente() );
+        pedidoResponseDTO.setIdUsuario( pedido.getIdUsuario() );
+        pedidoResponseDTO.setIdSucursal( pedido.getIdSucursal() );
+
+        return pedidoResponseDTO;
+    }
+}

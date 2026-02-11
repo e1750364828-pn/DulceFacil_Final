@@ -1,0 +1,57 @@
+package com.uisrael.DulceFacil.presentacion.mapeadores;
+
+import com.uisrael.DulceFacil.dominio.entidades.Producto;
+import com.uisrael.DulceFacil.presentacion.dto.request.ProductoRequestDTO;
+import com.uisrael.DulceFacil.presentacion.dto.response.ProductoResponseDTO;
+import java.math.BigDecimal;
+import javax.annotation.processing.Generated;
+import org.springframework.stereotype.Component;
+
+@Generated(
+    value = "org.mapstruct.ap.MappingProcessor",
+    date = "2026-02-09T20:31:47-0500",
+    comments = "version: 1.6.3, compiler: Eclipse JDT (IDE) 3.42.0.z20250331-1358, environment: Java 21.0.6 (Eclipse Adoptium)"
+)
+@Component
+public class IProductoDtoMapperImpl implements IProductoDtoMapper {
+
+    @Override
+    public Producto toDomain(ProductoRequestDTO dto) {
+        if ( dto == null ) {
+            return null;
+        }
+
+        int idProducto = 0;
+        String nombreProducto = null;
+        String categoriaProducto = null;
+        BigDecimal precioProducto = null;
+        int stock = 0;
+
+        idProducto = dto.getIdProducto();
+        nombreProducto = dto.getNombreProducto();
+        categoriaProducto = dto.getCategoriaProducto();
+        precioProducto = dto.getPrecioProducto();
+        stock = dto.getStock();
+
+        Producto producto = new Producto( idProducto, nombreProducto, categoriaProducto, precioProducto, stock );
+
+        return producto;
+    }
+
+    @Override
+    public ProductoResponseDTO toResponseDto(Producto producto) {
+        if ( producto == null ) {
+            return null;
+        }
+
+        ProductoResponseDTO productoResponseDTO = new ProductoResponseDTO();
+
+        productoResponseDTO.setIdProducto( producto.getIdProducto() );
+        productoResponseDTO.setNombreProducto( producto.getNombreProducto() );
+        productoResponseDTO.setCategoriaProducto( producto.getCategoriaProducto() );
+        productoResponseDTO.setPrecioProducto( producto.getPrecioProducto() );
+        productoResponseDTO.setStock( producto.getStock() );
+
+        return productoResponseDTO;
+    }
+}

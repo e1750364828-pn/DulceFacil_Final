@@ -1,0 +1,122 @@
+package com.uisrael.DulceFacil.infraestructura.persistencia.mapeadores;
+
+import com.uisrael.DulceFacil.dominio.entidades.Pedido;
+import com.uisrael.DulceFacil.infraestructura.persistencia.jpa.ClienteJpa;
+import com.uisrael.DulceFacil.infraestructura.persistencia.jpa.PedidoJpa;
+import com.uisrael.DulceFacil.infraestructura.persistencia.jpa.SucursalJpa;
+import com.uisrael.DulceFacil.infraestructura.persistencia.jpa.UsuarioJpa;
+import java.time.OffsetDateTime;
+import javax.annotation.processing.Generated;
+import org.springframework.stereotype.Component;
+
+@Generated(
+    value = "org.mapstruct.ap.MappingProcessor",
+    date = "2026-02-09T20:31:47-0500",
+    comments = "version: 1.6.3, compiler: Eclipse JDT (IDE) 3.42.0.z20250331-1358, environment: Java 21.0.6 (Eclipse Adoptium)"
+)
+@Component
+public class IPedidoJpaMapperImpl implements IPedidoJpaMapper {
+
+    @Override
+    public Pedido toDomain(PedidoJpa entity) {
+        if ( entity == null ) {
+            return null;
+        }
+
+        int idCliente = 0;
+        int idUsuario = 0;
+        int idSucursal = 0;
+        int idPedido = 0;
+        OffsetDateTime fechaPedido = null;
+        int cantidadPedido = 0;
+
+        idCliente = entityFkClienteIdCliente( entity );
+        idUsuario = entityFkUsuarioIdUsuario( entity );
+        idSucursal = entityFkSucursalIdSucursal( entity );
+        idPedido = entity.getIdPedido();
+        fechaPedido = entity.getFechaPedido();
+        cantidadPedido = entity.getCantidadPedido();
+
+        Pedido pedido = new Pedido( idPedido, fechaPedido, cantidadPedido, idCliente, idUsuario, idSucursal );
+
+        return pedido;
+    }
+
+    @Override
+    public PedidoJpa toEntity(Pedido pedido) {
+        if ( pedido == null ) {
+            return null;
+        }
+
+        PedidoJpa pedidoJpa = new PedidoJpa();
+
+        pedidoJpa.setFkCliente( pedidoToClienteJpa( pedido ) );
+        pedidoJpa.setFkUsuario( pedidoToUsuarioJpa( pedido ) );
+        pedidoJpa.setFkSucursal( pedidoToSucursalJpa( pedido ) );
+        pedidoJpa.setCantidadPedido( pedido.getCantidadPedido() );
+        pedidoJpa.setFechaPedido( pedido.getFechaPedido() );
+        pedidoJpa.setIdPedido( pedido.getIdPedido() );
+
+        return pedidoJpa;
+    }
+
+    private int entityFkClienteIdCliente(PedidoJpa pedidoJpa) {
+        ClienteJpa fkCliente = pedidoJpa.getFkCliente();
+        if ( fkCliente == null ) {
+            return 0;
+        }
+        return fkCliente.getIdCliente();
+    }
+
+    private int entityFkUsuarioIdUsuario(PedidoJpa pedidoJpa) {
+        UsuarioJpa fkUsuario = pedidoJpa.getFkUsuario();
+        if ( fkUsuario == null ) {
+            return 0;
+        }
+        return fkUsuario.getIdUsuario();
+    }
+
+    private int entityFkSucursalIdSucursal(PedidoJpa pedidoJpa) {
+        SucursalJpa fkSucursal = pedidoJpa.getFkSucursal();
+        if ( fkSucursal == null ) {
+            return 0;
+        }
+        return fkSucursal.getIdSucursal();
+    }
+
+    protected ClienteJpa pedidoToClienteJpa(Pedido pedido) {
+        if ( pedido == null ) {
+            return null;
+        }
+
+        ClienteJpa clienteJpa = new ClienteJpa();
+
+        clienteJpa.setIdCliente( pedido.getIdCliente() );
+
+        return clienteJpa;
+    }
+
+    protected UsuarioJpa pedidoToUsuarioJpa(Pedido pedido) {
+        if ( pedido == null ) {
+            return null;
+        }
+
+        UsuarioJpa usuarioJpa = new UsuarioJpa();
+
+        usuarioJpa.setIdUsuario( pedido.getIdUsuario() );
+
+        return usuarioJpa;
+    }
+
+    protected SucursalJpa pedidoToSucursalJpa(Pedido pedido) {
+        if ( pedido == null ) {
+            return null;
+        }
+
+        SucursalJpa sucursalJpa = new SucursalJpa();
+
+        sucursalJpa.setIdSucursal( pedido.getIdSucursal() );
+
+        return sucursalJpa;
+    }
+}

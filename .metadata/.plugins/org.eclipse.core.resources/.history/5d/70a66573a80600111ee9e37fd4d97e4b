@@ -1,0 +1,55 @@
+package com.uisrael.DulceFacil.presentacion.mapeadores;
+
+import com.uisrael.DulceFacil.dominio.entidades.Usuario;
+import com.uisrael.DulceFacil.presentacion.dto.request.UsuarioRequestDTO;
+import com.uisrael.DulceFacil.presentacion.dto.response.UsuarioResponseDTO;
+import javax.annotation.processing.Generated;
+import org.springframework.stereotype.Component;
+
+@Generated(
+    value = "org.mapstruct.ap.MappingProcessor",
+    date = "2026-02-09T21:37:57-0500",
+    comments = "version: 1.6.3, compiler: Eclipse JDT (IDE) 3.45.0.v20260128-0750, environment: Java 21.0.9 (Eclipse Adoptium)"
+)
+@Component
+public class IUsuarioDtoMapperImpl implements IUsuarioDtoMapper {
+
+    @Override
+    public Usuario toDomain(UsuarioRequestDTO dto) {
+        if ( dto == null ) {
+            return null;
+        }
+
+        String passwordHash = null;
+        int idUsuario = 0;
+        String nombreUsuario = null;
+        String rolUsuario = null;
+        String emailUsuario = null;
+
+        passwordHash = dto.getPasswordUsuario();
+        idUsuario = dto.getIdUsuario();
+        nombreUsuario = dto.getNombreUsuario();
+        rolUsuario = dto.getRolUsuario();
+        emailUsuario = dto.getEmailUsuario();
+
+        Usuario usuario = new Usuario( idUsuario, nombreUsuario, rolUsuario, emailUsuario, passwordHash );
+
+        return usuario;
+    }
+
+    @Override
+    public UsuarioResponseDTO toResponseDto(Usuario usuario) {
+        if ( usuario == null ) {
+            return null;
+        }
+
+        UsuarioResponseDTO usuarioResponseDTO = new UsuarioResponseDTO();
+
+        usuarioResponseDTO.setIdUsuario( usuario.getIdUsuario() );
+        usuarioResponseDTO.setNombreUsuario( usuario.getNombreUsuario() );
+        usuarioResponseDTO.setRolUsuario( usuario.getRolUsuario() );
+        usuarioResponseDTO.setEmailUsuario( usuario.getEmailUsuario() );
+
+        return usuarioResponseDTO;
+    }
+}

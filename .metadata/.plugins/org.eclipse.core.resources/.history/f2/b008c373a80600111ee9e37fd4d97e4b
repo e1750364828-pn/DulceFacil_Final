@@ -1,0 +1,52 @@
+package com.uisrael.DulceFacil.infraestructura.persistencia.mapeadores;
+
+import com.uisrael.DulceFacil.dominio.entidades.Sucursal;
+import com.uisrael.DulceFacil.infraestructura.persistencia.jpa.SucursalJpa;
+import javax.annotation.processing.Generated;
+import org.springframework.stereotype.Component;
+
+@Generated(
+    value = "org.mapstruct.ap.MappingProcessor",
+    date = "2026-02-09T20:31:47-0500",
+    comments = "version: 1.6.3, compiler: Eclipse JDT (IDE) 3.42.0.z20250331-1358, environment: Java 21.0.6 (Eclipse Adoptium)"
+)
+@Component
+public class ISucursalJpaMapperImpl implements ISucursalJpaMapper {
+
+    @Override
+    public Sucursal toDomain(SucursalJpa entity) {
+        if ( entity == null ) {
+            return null;
+        }
+
+        int idSucursal = 0;
+        String nombreSucursal = null;
+        String ubicacionSucursal = null;
+        int telefono = 0;
+
+        idSucursal = entity.getIdSucursal();
+        nombreSucursal = entity.getNombreSucursal();
+        ubicacionSucursal = entity.getUbicacionSucursal();
+        telefono = entity.getTelefono();
+
+        Sucursal sucursal = new Sucursal( idSucursal, nombreSucursal, ubicacionSucursal, telefono );
+
+        return sucursal;
+    }
+
+    @Override
+    public SucursalJpa toEntity(Sucursal sucursal) {
+        if ( sucursal == null ) {
+            return null;
+        }
+
+        SucursalJpa sucursalJpa = new SucursalJpa();
+
+        sucursalJpa.setIdSucursal( sucursal.getIdSucursal() );
+        sucursalJpa.setNombreSucursal( sucursal.getNombreSucursal() );
+        sucursalJpa.setTelefono( sucursal.getTelefono() );
+        sucursalJpa.setUbicacionSucursal( sucursal.getUbicacionSucursal() );
+
+        return sucursalJpa;
+    }
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+		xmlns:layout="http://ultraq.net.nz/thymeleaf/layout"
+		layout:decorate="/plantilla/plantillaui">
+
+<head>
+
+  <title>crearEntrega</title>
+ 
+</head>
+
+<body>
+  <div layout:fragment="contenidopaginas">
+  <h1>CREAR NUEVA ENTREGA</h1>
+  <form th:action ="@{/entrega}" th:object = "${entrega}" method="post">
+  <div class="form-group">
+    <label for="txtfechaentrega">Fecha Entrega</label>
+    <input type="date" class="form-control"
+      id="txtfechaentrega" th:field = "*{fechaEntrega}">
+  </div>
+  
+    <div class="form-group">
+    <label for="txtestado">Estado</label>
+    <input type="text" class="form-control"
+      id="txtestado" th:field = "*{estado}">
+  </div>
+  <button type="submit" class="btn btn-primary">Guardarx</button>
+</form>
+  
+  </div>
+</body>
+
+</html>

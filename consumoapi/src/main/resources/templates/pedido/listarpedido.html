@@ -1,0 +1,38 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+		xmlns:layout="http://ultraq.net.nz/thymeleaf/layout"
+		layout:decorate="/plantilla/plantillaui">
+
+<head>
+
+  <title>listarPedido</title>
+ 
+</head>
+
+<body>
+  <div layout:fragment="contenidopaginas">
+  <h1>PEDIDO</h1>
+  <table class="table">
+  <thead>
+    <tr>
+    <th scope="col">idPedido</th>
+      <th scope="col">fechaPedido</th>
+      <th scope="col">cantidadPedido</th>
+    </tr>
+  </thead>
+  <tbody>
+       <tr th:each="pedido :${listapedido}">
+     <td th:text ="${pedido.idPedido}"></td>
+<td th:text="${#temporals.format(pedido.fechaPedido, 'yyyy-MM-dd')}"></td>
+       <td th:text ="${pedido.cantidadPedido}"></td>
+           <td><a href= "" class="btn btn-sm btn-primary" title= "Editar"><i class="fa-solid fa-pen-to-square"></i></a>
+               <a href= "" class="btn btn-sm btn-danger" title= "Eliminar" onclick="return confirm('desea eliminar el registro?')"><i class="fa-solid fa-trash"></i></a>
+           
+           </td>
+    </tr>
+  </tbody>
+</table>
+  
+  </div>
+</body>
+</html>

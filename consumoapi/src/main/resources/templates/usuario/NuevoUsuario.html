@@ -1,0 +1,39 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+		xmlns:layout="http://ultraq.net.nz/thymeleaf/layout"
+		layout:decorate="/plantilla/plantillaui">
+
+<head>
+
+  <title>crearUsuario</title>
+ 
+</head>
+
+<body>
+  <div layout:fragment="contenidopaginas">
+  <h1>CREAR NUEVO USUARIO</h1>
+<form>
+  <div class="form-group">
+    <label for="txtnombreusuario">Nombre Usuario</label>
+    <input type="text" class="form-control"
+      id="txtnombreusuario" >
+  </div>
+  
+    <div class="form-group">
+    <label for="txtemailusuario">Email</label>
+    <input type="email" class="form-control"
+      id="txtemailusuario" >
+  </div>
+ 	<div class="mb-3">
+            <label for="cbusuario" class="form-label">Seleccionar Usuario</label>
+             <select id="disabledSelect" class="form-select">
+              <option>.....</option>
+            </select>
+      </div>
+  
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+  
+  </div>
+</body>
+</html>

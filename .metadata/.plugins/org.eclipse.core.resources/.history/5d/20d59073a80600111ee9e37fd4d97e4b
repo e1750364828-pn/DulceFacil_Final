@@ -1,0 +1,50 @@
+package com.uisrael.DulceFacil.presentacion.mapeadores;
+
+import com.uisrael.DulceFacil.dominio.entidades.RutaEntrega;
+import com.uisrael.DulceFacil.presentacion.dto.request.RutaEntregaRequestDTO;
+import com.uisrael.DulceFacil.presentacion.dto.response.RutaEntregaResponseDTO;
+import javax.annotation.processing.Generated;
+import org.springframework.stereotype.Component;
+
+@Generated(
+    value = "org.mapstruct.ap.MappingProcessor",
+    date = "2026-02-09T20:31:47-0500",
+    comments = "version: 1.6.3, compiler: Eclipse JDT (IDE) 3.42.0.z20250331-1358, environment: Java 21.0.6 (Eclipse Adoptium)"
+)
+@Component
+public class IRutaEntregaDtoMapperImpl implements IRutaEntregaDtoMapper {
+
+    @Override
+    public RutaEntrega toDomain(RutaEntregaRequestDTO dto) {
+        if ( dto == null ) {
+            return null;
+        }
+
+        int idRutaEntrega = 0;
+        String nombreRuta = null;
+        String zonaRuta = null;
+
+        idRutaEntrega = dto.getIdRutaEntrega();
+        nombreRuta = dto.getNombreRuta();
+        zonaRuta = dto.getZonaRuta();
+
+        RutaEntrega rutaEntrega = new RutaEntrega( idRutaEntrega, nombreRuta, zonaRuta );
+
+        return rutaEntrega;
+    }
+
+    @Override
+    public RutaEntregaResponseDTO toResponseDto(RutaEntrega rutaEntrega) {
+        if ( rutaEntrega == null ) {
+            return null;
+        }
+
+        RutaEntregaResponseDTO rutaEntregaResponseDTO = new RutaEntregaResponseDTO();
+
+        rutaEntregaResponseDTO.setIdRutaEntrega( rutaEntrega.getIdRutaEntrega() );
+        rutaEntregaResponseDTO.setNombreRuta( rutaEntrega.getNombreRuta() );
+        rutaEntregaResponseDTO.setZonaRuta( rutaEntrega.getZonaRuta() );
+
+        return rutaEntregaResponseDTO;
+    }
+}

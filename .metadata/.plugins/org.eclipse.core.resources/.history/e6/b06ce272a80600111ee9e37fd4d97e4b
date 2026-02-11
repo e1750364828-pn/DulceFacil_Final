@@ -1,0 +1,60 @@
+package com.uisrael.DulceFacil.presentacion.mapeadores;
+
+import com.uisrael.DulceFacil.dominio.entidades.DetallePedido;
+import com.uisrael.DulceFacil.presentacion.dto.request.DetallePedidoRequestDTO;
+import com.uisrael.DulceFacil.presentacion.dto.response.DetallePedidoResponseDTO;
+import java.math.BigDecimal;
+import javax.annotation.processing.Generated;
+import org.springframework.stereotype.Component;
+
+@Generated(
+    value = "org.mapstruct.ap.MappingProcessor",
+    date = "2026-02-09T20:31:47-0500",
+    comments = "version: 1.6.3, compiler: Eclipse JDT (IDE) 3.42.0.z20250331-1358, environment: Java 21.0.6 (Eclipse Adoptium)"
+)
+@Component
+public class IDetallePedidoDtoMapperImpl implements IDetallePedidoDtoMapper {
+
+    @Override
+    public DetallePedido toDomain(DetallePedidoRequestDTO dto) {
+        if ( dto == null ) {
+            return null;
+        }
+
+        int idDetallePedido = 0;
+        int total = 0;
+        String estadoPedido = null;
+        BigDecimal precioPedido = null;
+        int idPedido = 0;
+        int idProducto = 0;
+
+        idDetallePedido = dto.getIdDetallePedido();
+        total = dto.getTotal();
+        estadoPedido = dto.getEstadoPedido();
+        precioPedido = dto.getPrecioPedido();
+        idPedido = dto.getIdPedido();
+        idProducto = dto.getIdProducto();
+
+        DetallePedido detallePedido = new DetallePedido( idDetallePedido, total, estadoPedido, precioPedido, idPedido, idProducto );
+
+        return detallePedido;
+    }
+
+    @Override
+    public DetallePedidoResponseDTO toResponseDto(DetallePedido detallePedido) {
+        if ( detallePedido == null ) {
+            return null;
+        }
+
+        DetallePedidoResponseDTO detallePedidoResponseDTO = new DetallePedidoResponseDTO();
+
+        detallePedidoResponseDTO.setIdDetallePedido( detallePedido.getIdDetallePedido() );
+        detallePedidoResponseDTO.setTotal( detallePedido.getTotal() );
+        detallePedidoResponseDTO.setEstadoPedido( detallePedido.getEstadoPedido() );
+        detallePedidoResponseDTO.setPrecioPedido( detallePedido.getPrecioPedido() );
+        detallePedidoResponseDTO.setIdPedido( detallePedido.getIdPedido() );
+        detallePedidoResponseDTO.setIdProducto( detallePedido.getIdProducto() );
+
+        return detallePedidoResponseDTO;
+    }
+}

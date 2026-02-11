@@ -1,0 +1,58 @@
+package com.uisrael.DulceFacil.infraestructura.persistencia.mapeadores;
+
+import com.uisrael.DulceFacil.dominio.entidades.Cliente;
+import com.uisrael.DulceFacil.infraestructura.persistencia.jpa.ClienteJpa;
+import javax.annotation.processing.Generated;
+import org.springframework.stereotype.Component;
+
+@Generated(
+    value = "org.mapstruct.ap.MappingProcessor",
+    date = "2026-02-09T20:31:48-0500",
+    comments = "version: 1.6.3, compiler: Eclipse JDT (IDE) 3.42.0.z20250331-1358, environment: Java 21.0.6 (Eclipse Adoptium)"
+)
+@Component
+public class IClienteJpaMapperImpl implements IClienteJpaMapper {
+
+    @Override
+    public Cliente toDomain(ClienteJpa entity) {
+        if ( entity == null ) {
+            return null;
+        }
+
+        int idCliente = 0;
+        String nombre = null;
+        String apellido = null;
+        String tipoCliente = null;
+        String direccionCliente = null;
+        int telefono = 0;
+
+        idCliente = entity.getIdCliente();
+        nombre = entity.getNombre();
+        apellido = entity.getApellido();
+        tipoCliente = entity.getTipoCliente();
+        direccionCliente = entity.getDireccionCliente();
+        telefono = entity.getTelefono();
+
+        Cliente cliente = new Cliente( idCliente, nombre, apellido, tipoCliente, direccionCliente, telefono );
+
+        return cliente;
+    }
+
+    @Override
+    public ClienteJpa toEntity(Cliente cliente) {
+        if ( cliente == null ) {
+            return null;
+        }
+
+        ClienteJpa clienteJpa = new ClienteJpa();
+
+        clienteJpa.setApellido( cliente.getApellido() );
+        clienteJpa.setDireccionCliente( cliente.getDireccionCliente() );
+        clienteJpa.setIdCliente( cliente.getIdCliente() );
+        clienteJpa.setNombre( cliente.getNombre() );
+        clienteJpa.setTelefono( cliente.getTelefono() );
+        clienteJpa.setTipoCliente( cliente.getTipoCliente() );
+
+        return clienteJpa;
+    }
+}

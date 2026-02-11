@@ -1,0 +1,101 @@
+package com.uisrael.DulceFacil.infraestructura.persistencia.mapeadores;
+
+import com.uisrael.DulceFacil.dominio.entidades.DetallePedido;
+import com.uisrael.DulceFacil.infraestructura.persistencia.jpa.DetallePedidoJpa;
+import com.uisrael.DulceFacil.infraestructura.persistencia.jpa.PedidoJpa;
+import com.uisrael.DulceFacil.infraestructura.persistencia.jpa.ProductoJpa;
+import java.math.BigDecimal;
+import javax.annotation.processing.Generated;
+import org.springframework.stereotype.Component;
+
+@Generated(
+    value = "org.mapstruct.ap.MappingProcessor",
+    date = "2026-02-09T20:31:47-0500",
+    comments = "version: 1.6.3, compiler: Eclipse JDT (IDE) 3.42.0.z20250331-1358, environment: Java 21.0.6 (Eclipse Adoptium)"
+)
+@Component
+public class IDetallePedidoJpaMapperImpl implements IDetallePedidoJpaMapper {
+
+    @Override
+    public DetallePedido toDomain(DetallePedidoJpa entity) {
+        if ( entity == null ) {
+            return null;
+        }
+
+        int idPedido = 0;
+        int idProducto = 0;
+        int idDetallePedido = 0;
+        int total = 0;
+        String estadoPedido = null;
+        BigDecimal precioPedido = null;
+
+        idPedido = entityFkPedidoIdPedido( entity );
+        idProducto = entityFkProductoIdProducto( entity );
+        idDetallePedido = entity.getIdDetallePedido();
+        total = entity.getTotal();
+        estadoPedido = entity.getEstadoPedido();
+        precioPedido = entity.getPrecioPedido();
+
+        DetallePedido detallePedido = new DetallePedido( idDetallePedido, total, estadoPedido, precioPedido, idPedido, idProducto );
+
+        return detallePedido;
+    }
+
+    @Override
+    public DetallePedidoJpa toEntity(DetallePedido detallePedido) {
+        if ( detallePedido == null ) {
+            return null;
+        }
+
+        DetallePedidoJpa detallePedidoJpa = new DetallePedidoJpa();
+
+        detallePedidoJpa.setFkPedido( detallePedidoToPedidoJpa( detallePedido ) );
+        detallePedidoJpa.setFkProducto( detallePedidoToProductoJpa( detallePedido ) );
+        detallePedidoJpa.setEstadoPedido( detallePedido.getEstadoPedido() );
+        detallePedidoJpa.setIdDetallePedido( detallePedido.getIdDetallePedido() );
+        detallePedidoJpa.setPrecioPedido( detallePedido.getPrecioPedido() );
+        detallePedidoJpa.setTotal( detallePedido.getTotal() );
+
+        return detallePedidoJpa;
+    }
+
+    private int entityFkPedidoIdPedido(DetallePedidoJpa detallePedidoJpa) {
+        PedidoJpa fkPedido = detallePedidoJpa.getFkPedido();
+        if ( fkPedido == null ) {
+            return 0;
+        }
+        return fkPedido.getIdPedido();
+    }
+
+    private int entityFkProductoIdProducto(DetallePedidoJpa detallePedidoJpa) {
+        ProductoJpa fkProducto = detallePedidoJpa.getFkProducto();
+        if ( fkProducto == null ) {
+            return 0;
+        }
+        return fkProducto.getIdProducto();
+    }
+
+    protected PedidoJpa detallePedidoToPedidoJpa(DetallePedido detallePedido) {
+        if ( detallePedido == null ) {
+            return null;
+        }
+
+        PedidoJpa pedidoJpa = new PedidoJpa();
+
+        pedidoJpa.setIdPedido( detallePedido.getIdPedido() );
+
+        return pedidoJpa;
+    }
+
+    protected ProductoJpa detallePedidoToProductoJpa(DetallePedido detallePedido) {
+        if ( detallePedido == null ) {
+            return null;
+        }
+
+        ProductoJpa productoJpa = new ProductoJpa();
+
+        productoJpa.setIdProducto( detallePedido.getIdProducto() );
+
+        return productoJpa;
+    }
+}

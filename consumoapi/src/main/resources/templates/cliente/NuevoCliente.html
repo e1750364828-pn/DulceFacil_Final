@@ -1,0 +1,52 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+		xmlns:layout="http://ultraq.net.nz/thymeleaf/layout"
+		layout:decorate="/plantilla/plantillaui">
+
+<head>
+
+  <title>crearDetallepedidod</title>
+ 
+</head>
+
+<body>
+  <div layout:fragment="contenidopaginas">
+  <h1>CREAR NUEVO CLIENTE</h1>
+  <form th:action ="@{/cliente}" th:object = "${cliente}" method="post">
+  <div class="form-group">
+    <label for="txtnombrecliente">Nombre</label>
+    <input type="text" class="form-control"
+      id="txtnombrecliente" th:field = "*{nombre}">
+  </div>
+  
+    <div class="form-group">
+    <label for="txtapellidocliente">Apellido</label>
+    <input type="text" class="form-control"
+      id="txtapellidocliente" th:field = "*{apellido}">
+  </div>
+
+    <div class="form-group">
+    <label for="txttipocliente">Tipo Cliente</label>
+    <input type="text" class="form-control"
+      id="txttipocliente" th:field = "*{tipoCliente}" >
+  </div>
+  
+  <div class="form-group">
+    <label for="txtdireccioncliente">Direccion</label>
+    <input type="text" class="form-control" 
+    id="txtdireccioncliente" th:field = "*{direccionCliente}">
+  </div>
+  
+  <div class="form-group">
+    <label for="txttelefonocliente">Telefono</label>
+    <input type="number" class="form-control" 
+    id="txttelefonocliente" th:field = "*{telefono}">
+  </div>
+  
+  <button type="submit" class="btn btn-primary">Guardar</button>
+</form>
+  
+  </div>
+</body>
+
+</html>

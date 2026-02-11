@@ -1,0 +1,49 @@
+package com.uisrael.DulceFacil.infraestructura.persistencia.mapeadores;
+
+import com.uisrael.DulceFacil.dominio.entidades.RutaEntrega;
+import com.uisrael.DulceFacil.infraestructura.persistencia.jpa.RutaEntregaJpa;
+import javax.annotation.processing.Generated;
+import org.springframework.stereotype.Component;
+
+@Generated(
+    value = "org.mapstruct.ap.MappingProcessor",
+    date = "2026-02-09T20:31:47-0500",
+    comments = "version: 1.6.3, compiler: Eclipse JDT (IDE) 3.42.0.z20250331-1358, environment: Java 21.0.6 (Eclipse Adoptium)"
+)
+@Component
+public class IRutaEntregaJpaMapperImpl implements IRutaEntregaJpaMapper {
+
+    @Override
+    public RutaEntrega toDomain(RutaEntregaJpa entity) {
+        if ( entity == null ) {
+            return null;
+        }
+
+        int idRutaEntrega = 0;
+        String nombreRuta = null;
+        String zonaRuta = null;
+
+        idRutaEntrega = entity.getIdRutaEntrega();
+        nombreRuta = entity.getNombreRuta();
+        zonaRuta = entity.getZonaRuta();
+
+        RutaEntrega rutaEntrega = new RutaEntrega( idRutaEntrega, nombreRuta, zonaRuta );
+
+        return rutaEntrega;
+    }
+
+    @Override
+    public RutaEntregaJpa toEntity(RutaEntrega rutaEntrega) {
+        if ( rutaEntrega == null ) {
+            return null;
+        }
+
+        RutaEntregaJpa rutaEntregaJpa = new RutaEntregaJpa();
+
+        rutaEntregaJpa.setIdRutaEntrega( rutaEntrega.getIdRutaEntrega() );
+        rutaEntregaJpa.setNombreRuta( rutaEntrega.getNombreRuta() );
+        rutaEntregaJpa.setZonaRuta( rutaEntrega.getZonaRuta() );
+
+        return rutaEntregaJpa;
+    }
+}

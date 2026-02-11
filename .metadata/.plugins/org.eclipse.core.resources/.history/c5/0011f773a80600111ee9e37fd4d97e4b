@@ -1,0 +1,59 @@
+package com.uisrael.DulceFacil.presentacion.mapeadores;
+
+import com.uisrael.DulceFacil.dominio.entidades.Cliente;
+import com.uisrael.DulceFacil.presentacion.dto.request.ClienteRequestDTO;
+import com.uisrael.DulceFacil.presentacion.dto.response.ClienteResponseDTO;
+import javax.annotation.processing.Generated;
+import org.springframework.stereotype.Component;
+
+@Generated(
+    value = "org.mapstruct.ap.MappingProcessor",
+    date = "2026-02-09T20:31:48-0500",
+    comments = "version: 1.6.3, compiler: Eclipse JDT (IDE) 3.42.0.z20250331-1358, environment: Java 21.0.6 (Eclipse Adoptium)"
+)
+@Component
+public class IClienteDtoMapperImpl implements IClienteDtoMapper {
+
+    @Override
+    public Cliente toDomain(ClienteRequestDTO dto) {
+        if ( dto == null ) {
+            return null;
+        }
+
+        int idCliente = 0;
+        String nombre = null;
+        String apellido = null;
+        String tipoCliente = null;
+        String direccionCliente = null;
+        int telefono = 0;
+
+        idCliente = dto.getIdCliente();
+        nombre = dto.getNombre();
+        apellido = dto.getApellido();
+        tipoCliente = dto.getTipoCliente();
+        direccionCliente = dto.getDireccionCliente();
+        telefono = dto.getTelefono();
+
+        Cliente cliente = new Cliente( idCliente, nombre, apellido, tipoCliente, direccionCliente, telefono );
+
+        return cliente;
+    }
+
+    @Override
+    public ClienteResponseDTO toResponseDto(Cliente cliente) {
+        if ( cliente == null ) {
+            return null;
+        }
+
+        ClienteResponseDTO clienteResponseDTO = new ClienteResponseDTO();
+
+        clienteResponseDTO.setIdCliente( cliente.getIdCliente() );
+        clienteResponseDTO.setNombre( cliente.getNombre() );
+        clienteResponseDTO.setApellido( cliente.getApellido() );
+        clienteResponseDTO.setTipoCliente( cliente.getTipoCliente() );
+        clienteResponseDTO.setDireccionCliente( cliente.getDireccionCliente() );
+        clienteResponseDTO.setTelefono( cliente.getTelefono() );
+
+        return clienteResponseDTO;
+    }
+}
